@@ -6,18 +6,18 @@
    down. Type: Unbounded (display) + Inter (body), self-hosted.
    ================================================================ */
 :root {
-  --red: #C1121F;
-  --red-soft: #a3101b;
-  --black: #131315;
-  --bg-2: #1a1a1d;
-  --bg-3: #212126;
-  --line: #2e2e34;
-  --cream: #f4ecdc;
-  --ink-on-cream: #17130c;
-  --ink-on-red: #fdf6ea;
-  --muted: #a79d8b;
-  --ok: #2f9e5f;
-  --danger: #e0592a;
+  --red: #38bdf8;
+  --red-soft: #0284c7;
+  --black: #0b0e1d;
+  --bg-2: #121830;
+  --bg-3: #1a2142;
+  --line: #2b3560;
+  --cream: #eef2ff;
+  --ink-on-cream: #0b1026;
+  --ink-on-red: #06121f;
+  --muted: #93a0c8;
+  --ok: #34d399;
+  --danger: #fbbf24;
   --display: "Unbounded", system-ui, sans-serif;
   --body: "Inter", system-ui, sans-serif;
   /* legacy aliases kept so verbs.css / inline refs keep parsing */
@@ -32,6 +32,19 @@
   --t-slow: 0.4s;
   --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.35);
   --shadow-pop: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+/* THEMES: sand + dusk — neon is :root. Toggle via #theme-toggle (game.js). */
+[data-theme="sand"] {
+  --red: #e8a13d; --red-soft: #b45309; --black: #171310;
+  --bg-2: #241d17; --bg-3: #30271e; --line: #453726;
+  --cream: #f7ead3; --ink-on-cream: #1c1408; --ink-on-red: #201304;
+  --muted: #b8a284; --ok: #4ade80; --danger: #f87171;
+}
+[data-theme="dusk"] {
+  --red: #2dd4bf; --red-soft: #0d9488; --black: #0d131c;
+  --bg-2: #141e2c; --bg-3: #1c2a3e; --line: #2b3f58;
+  --cream: #e6f4f1; --ink-on-cream: #0a1a18; --ink-on-red: #06231f;
+  --muted: #8fa8b8; --ok: #34d399; --danger: #fb923c;
 }
 
 @font-face {

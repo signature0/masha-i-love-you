@@ -420,12 +420,21 @@
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   }
   // CLEANUP-001 §2: cells are squares of lane width; BOARD_ROWS still bounds physics.
+  var THEMES = {
+    neon: { board: "#0d1128", pile: "#232f5e", accent: "#38bdf8", cream: "#eef2ff", burst: "#fbbf24" },
+    sand: { board: "#1c1712", pile: "#4a3826", accent: "#e8a13d", cream: "#f7ead3", burst: "#f87171" },
+    dusk: { board: "#101a28", pile: "#1f3a3a", accent: "#2dd4bf", cream: "#e6f4f1", burst: "#fb923c" }
+  };
+  function themePalette() {
+    return THEMES[(document.documentElement.dataset.theme || "neon")] || THEMES.neon;
+  }
   function draw() {
     fitCanvas();
+    var T = themePalette();
     // FIX-002 §1: tile height = board height / (PILE_LIMIT + 2), width = lane width.
     var s = state, W = canvas.width, H = canvas.height, cw = W / s.lanes.length,
         ch = H / E.boardRows(s);   // PI-FIX-1: tile h follows the mode's pile ceiling
-    ctx.fillStyle = "#1e1e22"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = T.board; ctx.fillRect(0, 0, W, H);
     // MISHIMA-DESIGN: alternating lane tint — the board reads as lanes, not a page.
     for (var li = 0; li < s.lanes.length; li += 2) {
       ctx.fillStyle = "rgba(244,236,220,0.028)";
@@ -465,7 +474,7 @@
       ctx.fillStyle = "rgba(0,0,0,0.45)";
       ctx.fillRect(bx, by + bh - bev, bw, bev);
       ctx.fillRect(bx + bw - bev, by, bev, bh);
-      ctx.fillStyle = "#fdf6ea"; ctx.font = "700 " + Math.round(fs) + "px Inter, system-ui, sans-serif";
+      ctx.fillStyle = T.cream; ctx.font = "700 " + Math.round(fs) + "px Inter, system-ui, sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(text, x + cw / 2, y + ch / 2);
       if (squash) ctx.restore();
@@ -487,7 +496,7 @@
       s.lanes[j].pile.forEach(function (cell, k) {
         // FIX-002 §4: hints ON -> "wrong -> correct"; OFF -> just the wrong ending
         var label = hintsOn ? "-" + cell.wrong + " \u2192 -" + cell.correct : "-" + cell.wrong;
-        block(j * cw, H - (k + 1) * ch, label, "#6e2731", sq && k === sq.row ? sqAge : 0);
+        block(j * cw, H - (k + 1) * ch, label, T.pile, sq && k === sq.row ? sqAge : 0);
       });
     }
     if (s.status !== "over") {
@@ -497,12 +506,12 @@
       if (!sqAnimOff()) {
         ctx.save();
         ctx.globalAlpha = 0.35;
-        ctx.strokeStyle = "#C1121F"; ctx.lineWidth = Math.max(1, Math.round(2 * (window.devicePixelRatio || 1)));
+        ctx.strokeStyle = T.accent; ctx.lineWidth = Math.max(1, Math.round(2 * (window.devicePixelRatio || 1)));
         ctx.setLineDash([6 * (window.devicePixelRatio || 1), 4 * (window.devicePixelRatio || 1)]);
         ctx.strokeRect(bx + 3, lr * ch + 3, cw - 6, ch - 6);
         ctx.restore();
       }
-      block(bx, by, "-" + E.morphEndings(s.morph, s.lanes[s.block.lane] ? s.lanes[s.block.lane].verb.past_stem : "")[s.block.endingIdx], "#C1121F");   // MISHIMA-MORPH-1
+      block(bx, by, "-" + E.morphEndings(s.morph, s.lanes[s.block.lane] ? s.lanes[s.block.lane].verb.past_stem : "")[s.block.endingIdx], T.accent);   // MISHIMA-MORPH-1
       ctx.fillStyle = "#f4ecdc";
       for (var d = 0; d < s.morph.keys.length; d++) {   // MISHIMA-MORPH-1: one pip per morph key
         ctx.beginPath();
@@ -543,7 +552,7 @@
     if (sqAnimOff()) return;
     for (var i = 0; i < 16; i++) {
       var a = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
-      burstParts.push({ x: x, y: y, vx: Math.cos(a) * (1.2 + Math.random() * 2.2), vy: Math.sin(a) * (1.2 + Math.random() * 2.2) - 1.4, t0: performance.now(), c: i % 3 === 0 ? "#ffd166" : "#C1121F" });
+      burstParts.push({ x: x, y: y, vx: Math.cos(a) * (1.2 + Math.random() * 2.2), vy: Math.sin(a) * (1.2 + Math.random() * 2.2) - 1.4, t0: performance.now(), c: i % 3 === 0 ? themePalette().burst : themePalette().accent });
     }
   }
   function drawBurst() {
@@ -888,6 +897,23 @@
   // MISHIMA-STEAL-5: mode toggle — PURIST (baseline) / CHILL (slower, half near-miss, pile 8).
   // Live switch: E.setMode keeps the same state object; nothing retroactive.
   var modeBtn = document.getElementById("mode-toggle");
+  // THEME: neon (default) -> sand -> dusk. Persisted; canvas + CSS read dataset.theme.
+  var THEME_ORDER = ["neon", "sand", "dusk"];
+  var themeBtn = document.getElementById("theme-toggle");
+  function applyTheme(name) {
+    if (THEME_ORDER.indexOf(name) < 0) name = "neon";
+    document.documentElement.dataset.theme = name;
+    try { window.localStorage.setItem("masha.theme", name); } catch (e) {}
+    if (themeBtn) themeBtn.textContent = "ЦВЕТ: " + name.toUpperCase();
+  }
+  function themeLoad() {
+    try { return window.localStorage.getItem("masha.theme"); } catch (e) { return null; }
+  }
+  applyTheme(themeLoad() || "neon");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var next = THEME_ORDER[(THEME_ORDER.indexOf(document.documentElement.dataset.theme || "neon") + 1) % THEME_ORDER.length];
+    applyTheme(next);
+  });
   // MISHIMA-STEAL-10 (list #10): difficulty transparency — the panel reads the SAME
   // engine numbers the rules use (speedForMode, modeCfg.nearMiss, modeCfg.pile, level).
   var diffEls = null;
