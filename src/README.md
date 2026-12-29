@@ -26,3 +26,16 @@ Game logic (`js/game.js`) is independent of level data shape; the validator (`to
 ## Non-goals
 
 No frameworks, no build step, no npm dependencies, no external assets, no music/accounts/backend. Level 1 only.
+
+## BASIC mode (wave 1)
+
+A separate beginner layer on top of the same engine: four one-touch mini-games —
+B01 Почта букв (letters fall into big/small case boxes), B02 Считаем кур (0–1000,
+flappy gates), B03 Огород папушки (cut-the-rope, hand-rolled verlet), B04 Двор
+дедушки (animals fall+land) — under a stacked-banner hub. Own save `padezh.basic.v1`,
+journal БАННЕРЫ + ЗАНЕСЕНО tabs (a 4-line append-only seam in `js/story.js`),
+achievements as the father's log, stars = mistake caps with per-banner scene
+conditions. Code lives in `js/basic/` (+ `js/basic/games/`), art in `art/basic/`
+(35 Qwen items via `tools/art-batch.py`), tests in `tests/basic-test.mjs` (56) and
+`tests/basic-smoke.mjs` (29, playwright). Full write-up: `BUILD-BASIC-REPORT.md`.
+Engine.js untouched; `npm run test:all` = 61 + 19 + 56.

@@ -8,7 +8,9 @@
   "scripts": {
     "test": "node tests/engine-test.mjs",
     "test:story": "node tests/story-test.mjs",
-    "test:all": "node tests/engine-test.mjs && node tests/story-test.mjs",
+    "test:basic": "node tests/basic-test.mjs",
+    "test:smoke": "node tests/basic-smoke.mjs",
+    "test:all": "node tests/engine-test.mjs && node tests/story-test.mjs && node tests/basic-test.mjs",
     "validate": "python3 src/tools/validate.py src/data/level1-past-tense.json"
   }
 }

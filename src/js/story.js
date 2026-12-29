@@ -540,6 +540,10 @@
       secD.appendChild(line);
     });
     els.journalBody.appendChild(secD);
+    // MISHIMA-BASIC: journal tabs — the basic layer wraps the sections above in
+    // the tab strip (ЖУРНАЛ / БАННЕРЫ / ЗАНЕСЕНО) when it is loaded. A seam,
+    // not surgery: story.js appends, basic-ui.js restructures once per open.
+    if (global.PadezhBasicJournal) global.PadezhBasicJournal.render(els.journalBody);
   }
 
   function openJournal() {

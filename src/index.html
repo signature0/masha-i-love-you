@@ -8,6 +8,7 @@
 <link rel="preload" href="fonts/inter-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/basic.css">
 </head>
 <body>
 <div id="frame">
@@ -24,6 +25,8 @@
       <button id="beginner-toggle" type="button" aria-pressed="true" title="Подсказки: переводы, пауза на чтение, правильные окончания в стопке">Подсказки: ВКЛ</button>
       <button id="mode-toggle" type="button" aria-pressed="false" title="Режим игры: чилл, пурист или тяжёлый">РЕЖИМ: PURIST</button>
       <button id="theme-toggle" type="button" title="Цветовая тема: neon, sand или dusk">ЦВЕТ: NEON</button>
+      <!-- MISHIMA-BASIC: BASIC mode — the banner stack hub -->
+      <button id="basic-toggle" type="button" title="Основы: азбука, числа, огород, двор">BASIC<span class="gloss">basics</span></button>
       <!-- MISHIMA-STORY: story replay + journal -->
       <button id="story-toggle" type="button" title="История: пролог, Act I, протокол №1">ИСТОРИЯ</button>
       <button id="journal-toggle" type="button" title="Журнал: протоколы, адреса, письма">ЖУРНАЛ</button>
@@ -204,6 +207,42 @@
       <div id="journal-body"></div>
     </div>
   </div>
+
+  <!-- MISHIMA-BASIC: the hub (stacked banners) + the play shell.
+       The hub is DOM over the paused board; the games own this canvas. -->
+  <div id="basic-overlay" hidden role="dialog" aria-modal="true" aria-label="основы">
+    <section id="basic-hub" hidden>
+      <div id="basic-hub-card">
+        <button id="basic-hub-close" type="button" aria-label="закрыть">✕</button>
+        <h2>BASICS<span class="gloss">основы</span></h2>
+        <div id="basic-hub-body"></div>
+      </div>
+    </section>
+    <section id="basic-play" hidden>
+      <div id="basic-play-top">
+        <button id="basic-back" type="button">▸ БАННЕРЫ</button>
+        <span id="basic-play-title-wrap"><span id="basic-play-title"></span> <span id="basic-play-title-gloss" class="gloss"></span></span>
+        <span id="basic-play-progress" class="bp-chip"></span>
+        <span id="basic-play-mistakes" class="bp-chip"></span>
+        <span id="basic-play-counter" class="bp-chip" hidden></span>
+      </div>
+      <div id="basic-canvas-wrap">
+        <canvas id="basic-canvas" width="960" height="540"></canvas>
+        <div id="basic-prompt" hidden>
+          <span id="basic-prompt-main"></span>
+          <span id="basic-prompt-gloss" class="gloss"></span>
+          <button id="basic-prompt-speak" type="button" aria-label="прослушать">🔊</button>
+        </div>
+        <div id="basic-slots"></div>
+        <div id="basic-card" hidden></div>
+      </div>
+      <div id="basic-controls">
+        <button data-basic="left" aria-label="влево">◀</button>
+        <button data-basic="mid" aria-label="действие">✦</button>
+        <button data-basic="right" aria-label="вправо">▶</button>
+      </div>
+    </section>
+  </div>
 </div>
 
 <script src="js/levels.js"></script>
@@ -222,5 +261,13 @@
 <script src="js/story.js"></script>
 <script src="js/dialogue.js"></script>
 <script src="js/game.js"></script>
+<!-- MISHIMA-BASIC: basic layer — save, data, pure core, three game engines, glue -->
+<script src="js/basic/basic-save.js"></script>
+<script src="js/basic/basic-data.js"></script>
+<script src="js/basic/basic-core.js"></script>
+<script src="js/basic/games/fall.js"></script>
+<script src="js/basic/games/flappy.js"></script>
+<script src="js/basic/games/rope.js"></script>
+<script src="js/basic/basic-ui.js"></script>
 </body>
 </html>
