@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ПАДЕЖ — Level 1: Past Tense</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/inter-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="frame">
+  <header id="poster-head">
+    <h1>ПАДЕЖ</h1>
+    <p class="subtitle">Прошедшее время</p>
+    <div id="hud">
+      <div id="hud-scroll">
+      <span id="level-indicator"><span class="label">УРОВЕНЬ 1<span class="gloss">level 1</span></span></span>
+      <span id="score-board"><span class="label">СЧЁТ<span class="gloss">score</span></span> <span id="score">0</span></span>
+      <span id="streak-board"><span class="label">СЕРИЯ<span class="gloss">streak</span></span> <span id="streak">0</span><span id="freeze-pill" class="freeze-pill" hidden aria-label="заморозка серии">❄</span></span>
+      <span id="best-board" hidden><span class="label">ЛУЧШАЯ<span class="gloss">best streak</span></span> <span id="best-streak">0</span></span>
+      <span id="pile-board"><span class="label">СТОПКА ОШИБОК<span class="gloss">mistake pile</span></span> <span id="pile-max">0/6</span></span>
+      <button id="beginner-toggle" type="button" aria-pressed="true" title="Подсказки: переводы, пауза на чтение, правильные окончания в стопке">Подсказки: ВКЛ</button>
+      <button id="mode-toggle" type="button" aria-pressed="false" title="Режим игры: чилл, пурист или тяжёлый">РЕЖИМ: PURIST</button>
+      <!-- MISHIMA-STORY: story replay + journal -->
+      <button id="story-toggle" type="button" title="История: пролог, Act I, протокол №1">ИСТОРИЯ</button>
+      <button id="journal-toggle" type="button" title="Журнал: протоколы, адреса, письма">ЖУРНАЛ</button>
+      <button id="voice-toggle" type="button" aria-pressed="false" title="Голос (Piper TTS)">🤐</button>
+      </div>
+      <!-- PI-FIX-2: pinned outside the scroll row on mobile — always reachable -->
+      <button id="sound-toggle" type="button" aria-pressed="false" title="Звук">🔇</button>
+      <a id="verbs-link" href="verbs.html" title="Все глаголы уровня">ГЛАГОЛЫ<span class="gloss">verbs</span></a>
+    </div>
+  </header>
+
+  <aside id="panel-a" class="panel">
+    <button id="info-toggle" type="button" aria-expanded="false">ИНФО ▸</button>
+    <div id="next-block" class="block-glyph" role="img" aria-label="следующий блок: -л"><span id="next-preview">-л</span></div>
+    <p><span class="label">СЛЕДУЮЩЕЕ ОКОНЧАНИЕ<span class="gloss">next ending</span></span></p>
+    <p id="review" hidden><span class="label">ОШИБКИ<span class="gloss">review</span></span><span id="review-list"></span></p>
+    <!-- MISHIMA-STEAL-8 (list #8): verb of the day -->
+    <div id="votd" hidden></div>
+    <!-- MISHIMA-STEAL-10 (list #10): difficulty transparency -->
+    <button id="diff-toggle" type="button" aria-expanded="false">СЛОЖНОСТЬ ▸</button>
+    <div id="diff-panel" hidden>
+      <p class="diff-title">ПОЧЕМУ ТАК СЛОЖНО<span class="gloss">why it feels hard</span></p>
+      <div class="diff-row"><span class="diff-k">СКОРОСТЬ</span><span class="diff-v" id="diff-speed">—</span><span class="diff-why" id="diff-speed-why">—</span></div>
+      <div class="diff-row"><span class="diff-k">ТИПИЧНЫЕ ОШИБКИ</span><span class="diff-v" id="diff-nm">—</span><span class="diff-why" id="diff-nm-why">—</span></div>
+      <div class="diff-row"><span class="diff-k">ЛИМИТ СТОПКИ</span><span class="diff-v" id="diff-pile">—</span><span class="diff-why" id="diff-pile-why">—</span></div>
+      <div class="diff-row"><span class="diff-k">УРОВЕНЬ</span><span class="diff-v" id="diff-level">—</span><span class="diff-why" id="diff-level-why">—</span></div>
+      <p class="diff-note">Скорость растёт с уровнем. Чилл — медленнее и проще.<span class="gloss">speed grows with level; chill is slower and easier</span></p>
+    </div>
+  </aside>
+
+  <main id="stage-wrap">
+    <canvas id="stage" width="360" height="480"></canvas>
+    <div id="feedback-bar" role="status" aria-live="polite"></div>
+    <div id="pause-overlay" hidden>
+      <span class="pause-word">ПАУЗА</span>
+      <button id="pause-resume" type="button">ПРОДОЛЖИТЬ</button>
+    </div>
+  </main>
+
+  <aside id="panel-b" class="panel">
+    <p class="tips-title">СОВЕТЫ<span class="gloss">tips &amp; tricks</span></p>
+    <button id="tips-toggle" type="button" aria-expanded="false">СОВЕТЫ ▸</button>
+    <div class="tip">
+      <span class="tip-n">1</span>
+      <span class="tip-ru"><b>Шаг 1.</b> Убери <b>-ть</b> — получишь основу.</span>
+      <span class="tip-en">Drop -ть to get the stem: читать → чита-</span>
+    </div>
+    <div class="tip">
+      <span class="tip-n">2</span>
+      <span class="tip-ru"><b>Шаг 2.</b> Окончание = род + число: <b>он -л · она -ла · оно -ло · они -ли</b></span>
+      <span class="tip-en">Ending = gender + number: -л / -ла / -ло / -ли</span>
+    </div>
+    <div class="tip">
+      <span class="tip-n">3</span>
+      <span class="tip-ru">Смотри на <b>окончание блока</b> — ищи дорожку с тем же окончанием.</span>
+      <span class="tip-en">Match the block's ending to a lane with the same ending.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-n">4</span>
+      <span class="tip-ru"><b>-ло</b> встречается редко (только «оно») — не удивляйся, если его мало.</span>
+      <span class="tip-en">-ло is rare (only «оно») — expect fewer of these blocks.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-n">5</span>
+      <span class="tip-ru">Глаголы движения (<b>ехать, идти</b>) тоже меняются по роду: он еха<b>л</b>, она еха<b>ла</b>.</span>
+      <span class="tip-en">Motion verbs agree by gender too: он еха́л / она́ еха́ла.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-n">6</span>
+      <span class="tip-ru"><b>Серия 5</b> подряд — убирается нижний ряд ошибок + бонус.</span>
+      <span class="tip-en">5-streak clears the bottom mistake row + bonus.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-n">7</span>
+      <span class="tip-ru">Ошибся? Слово вернётся, пока не дашь <b>2 правильных</b> ответа.</span>
+      <span class="tip-en">A mistake returns until you answer it right twice.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-n">8</span>
+      <span class="tip-ru">❄ <b>Заморозка:</b> первая ошибка в серии не сбрасывает счётчик серии — один раз за серию.</span>
+      <span class="tip-en">Freeze: the first mistake in a streak does not reset the streak counter.</span>
+    </div>
+    <button id="cheat-toggle" type="button" aria-expanded="false" title="Показывать шпаргалку окончаний">ШПАРГАЛКА ▸</button>
+    <div id="cheatsheet" hidden>
+      <p class="pair"><span id="cs-m">он -л</span><span id="cs-f">она -ла</span></p>
+      <p class="pair"><span id="cs-n">оно -ло</span><span id="cs-pl">они -ли</span></p>
+    </div>
+  </aside>
+
+  <section id="lanes" aria-label="дорожки"></section>
+
+  <!-- MISHIMA-STEAL-4 (list #3): lane fairness popover — tap a lane card to see WHY this verb -->
+  <div id="lane-pop" hidden role="dialog" aria-label="об этом глаголе">
+    <div id="lane-pop-card">
+      <button id="lane-pop-close" type="button" aria-label="закрыть">✕</button>
+      <p id="lane-pop-head"></p>
+      <p id="lane-pop-why"></p>
+      <div id="lane-pop-stats"></div>
+    </div>
+  </div>
+
+  <section id="controls">
+    <button data-act="left" aria-label="move left">◀</button>
+    <button data-act="rotate" aria-label="rotate ending">⟳</button>
+    <button data-act="drop" aria-label="soft drop">▼</button>
+    <button data-act="right" aria-label="move right">▶</button>
+    <button id="pause-toggle" data-act="pause" aria-pressed="false" aria-label="pause" title="Пауза (P)"><span class="ico" aria-hidden="true"></span></button>
+  </section>
+
+  <!-- PI-FIX-3: first-run intro — the rule before the first block falls -->
+  <div id="intro" hidden role="dialog" aria-modal="true" aria-label="как играть">
+    <div id="intro-card">
+      <h2>КАК ИГРАТЬ<span class="gloss">how to play</span></h2>
+      <div class="intro-steps">
+        <div class="intro-step"><span class="tip-n">1</span><p><b>Основа.</b> Убери <b>-ть</b> — получишь основу: читать → <b>чита-</b></p><p class="gloss">drop -ть to get the stem</p></div>
+        <div class="intro-step"><span class="tip-n">2</span><p><b>Окончание.</b> Род и число подлежащего: <b>он -л · она -ла · оно -ло · они -ли</b></p><p class="gloss">the ending matches the pronoun</p></div>
+        <div class="intro-step"><span class="tip-n">3</span><p><b>Дорожка.</b> Поверни блок (⟳) и веди его к дорожке с тем же окончанием. Ошибка — блок остаётся на дорожке.</p><p class="gloss">match the block's ending to the lane</p></div>
+      </div>
+      <button id="intro-play" type="button">ИГРАТЬ</button>
+    </div>
+  </div>
+
+  <div id="toast" hidden role="status"></div>
+
+  <div id="gameover" hidden>
+    <h2>ИГРА ОКОНЧЕНА</h2>
+    <p id="final-score"></p>
+    <div id="go-stats"></div>
+    <div id="go-review" hidden>
+      <p class="go-review-title">НА РАЗБОР<span class="gloss">to review</span></p>
+      <ul id="go-review-list"></ul>
+    </div>
+    <button id="restart">ЗАНОВО</button>
+  </div>
+
+  <!-- MISHIMA-STORY: dialogue overlay — VN layer over the paused board.
+       Cyrillic is always real DOM text; backgrounds/portraits are art-only. -->
+  <div id="story-overlay" hidden role="dialog" aria-modal="true" aria-label="диалог">
+    <div id="story-bg"></div>
+    <div id="story-portrait" hidden><img id="story-img" alt="" hidden><div id="story-bust" hidden></div></div>
+    <div id="story-title" hidden>
+      <p id="story-title-big"></p>
+      <p id="story-title-sub"></p>
+      <p id="story-title-suben" class="gloss"></p>
+      <span id="story-title-next" aria-hidden="true">▸</span>
+    </div>
+    <div id="story-box">
+      <div id="story-plate"><span id="story-plate-name"></span><span id="story-plate-en" class="gloss"></span></div>
+      <p id="story-text"></p>
+      <p id="story-gloss" class="gloss"></p>
+      <div id="story-stamp" hidden><span id="story-stamp-word"></span><span id="story-stamp-en" class="gloss"></span></div>
+      <div id="story-letter" hidden>
+        <p id="story-letter-text"></p>
+        <p id="story-letter-en" class="gloss"></p>
+        <p id="story-letter-from"></p>
+      </div>
+      <div id="story-choices" hidden></div>
+      <div id="story-foot">
+        <button id="story-history-btn" type="button" aria-expanded="false">ИСТОРИЯ</button>
+        <button id="story-skip" type="button">ПРОПУСТИТЬ ▸▸</button>
+        <span id="story-next" aria-hidden="true">▸</span>
+      </div>
+    </div>
+    <div id="story-history" hidden>
+      <p class="story-hist-title">ИСТОРИЯ ДИАЛОГА<span class="gloss">dialogue history</span></p>
+      <ul id="story-history-list"></ul>
+    </div>
+  </div>
+
+  <!-- MISHIMA-STORY: event-line ticker — the father's log during a live protocol -->
+  <div id="story-log" hidden aria-live="polite"></div>
+
+  <!-- MISHIMA-STORY: journal — protocol progress + the address-form record -->
+  <div id="journal" hidden role="dialog" aria-modal="true" aria-label="журнал">
+    <div id="journal-card">
+      <button id="journal-close" type="button" aria-label="закрыть">✕</button>
+      <h2>ЖУРНАЛ<span class="gloss">journal</span></h2>
+      <div id="journal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/levels.js"></script>
+<script src="js/data-embedded.js"></script>
+<script src="js/data-loader.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/tts.js"></script>
+<script src="js/hist.js"></script>
+<script src="js/votd.js"></script>
+<!-- MISHIMA-STORY: story layer — scenes data, save, story runner, dialogue -->
+<script src="js/scenes/scenes-prologue.js"></script>
+<script src="js/scenes/scenes-act1.js"></script>
+<script src="js/scenes/scenes-protocol1.js"></script>
+<script src="js/scenes/scenes-flow.js"></script>
+<script src="js/save.js"></script>
+<script src="js/story.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

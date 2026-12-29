@@ -1,0 +1,14 @@
+{
+  "name": "padezh-russian-tetris",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.54.0"
+  },
+  "scripts": {
+    "test": "node tests/engine-test.mjs",
+    "test:story": "node tests/story-test.mjs",
+    "test:all": "node tests/engine-test.mjs && node tests/story-test.mjs",
+    "validate": "python3 src/tools/validate.py src/data/level1-past-tense.json"
+  }
+}

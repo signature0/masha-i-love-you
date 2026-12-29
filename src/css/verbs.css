@@ -1,0 +1,105 @@
+/* PI-FIX-2: #panel-b tip styles moved to css/style.css (index.html does not load
+   this file; verbs.css keeps only verbs-page rules). */
+/* MISHIMA-FIX-3 §5: verb reference page */
+#verbs-frame {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 22px 56px;
+  color: var(--cream);
+  /* MISHIMA-UX: same quiet language as the game — dark canvas, one red accent */
+  background: var(--black);
+  min-height: 100dvh;
+}
+#verbs-frame h1, #verbs-frame h2 { font-family: var(--display); }
+#verbs-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 22px; }
+#verbs-head h1 { font-size: clamp(26px, 5.5vw, 42px); font-weight: 800; margin: 0; letter-spacing: 0.02em; }
+#verbs-head .subtitle { margin: 0; font-size: 14px; color: #9a917e; letter-spacing: 0.08em; text-transform: uppercase; }
+#verbs-back {
+  margin-left: auto; text-decoration: none; font-size: 13px; font-weight: 600;
+  background: var(--bg-2); color: var(--cream); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 14px; display: inline-flex; flex-direction: column; line-height: 1.25;
+}
+/* MISHIMA-PLAY: the ГЛАГОЛЫ detour must not feel like a one-way door. Red edge +
+   brighter fill so the back link reads as an action, not decoration. (The real fix is
+   the sessionStorage snapshot in game.js — you return to the SAME game, not score 0.) */
+#verbs-back { border-color: var(--red); background: var(--bg-3); }
+#verbs-back .gloss { color: var(--muted); font-size: 11px; font-weight: 400; }
+#verbs-back:hover { border-color: var(--red); }
+
+#verb-rules { margin-bottom: 24px; }
+#verb-rules h2 { font-size: 16px; letter-spacing: 0.06em; margin: 0 0 10px; display: flex; flex-direction: column; }
+#verb-rules h2 .gloss { font-size: 12px; font-weight: 400; text-transform: none; letter-spacing: 0.02em; color: #9a917e; }
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.rule-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--bg-2); color: var(--cream);
+}
+.rule-card p { margin: 0 0 6px; font-size: 13px; line-height: 1.45; }
+.rule-card .rule-step { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: var(--red); color: var(--ink-on-red); font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+.rule-card .rule-ex { font-size: 13px; color: var(--muted); }
+.rule-note { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--cream); }
+.rule-note .gloss { display: block; font-size: 12px; color: #9a917e; }
+
+#verb-table-wrap { overflow-x: auto; }
+#verb-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#verb-table th {
+  text-align: left; padding: 8px 8px; border-bottom: 2px solid var(--red);
+  font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: bottom;
+}
+#verb-table th .gloss { display: block; font-size: 11px; font-weight: 400; text-transform: none; letter-spacing: 0.02em; color: var(--muted); }
+#verb-table td { padding: 8px; border-bottom: 1px solid #3a3a3a; vertical-align: top; }
+#verb-table tr:nth-child(even) td { background: var(--bg-2); }
+.v-num { color: #9a917e; font-weight: 700; width: 28px; }
+.v-inf .v-rus { display: block; font-size: 15px; font-weight: 700; }
+.v-inf .v-why-ru { display: block; font-size: 11px; color: var(--muted); }
+.v-en { width: 130px; color: var(--muted); }
+.v-forms { white-space: nowrap; }
+.v-form { display: inline-flex; align-items: baseline; margin-right: 10px; }
+.v-form .v-pron { font-size: 11px; color: #9a917e; margin-right: 3px; }
+.v-form .v-stem { font-weight: 700; }
+.v-form .v-end { color: #e04a55; font-weight: 700; }
+.v-why { color: var(--muted); font-size: 12.5px; line-height: 1.4; min-width: 200px; }
+#verb-count-note { margin-top: 10px; font-size: 12px; color: #9a917e; }
+
+#verbs-foot { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 14px; }
+#verbs-foot p { margin: 0 0 6px; font-size: 13px; color: var(--cream); }
+#verbs-foot .gloss { display: block; font-size: 12px; color: #9a917e; }
+
+@media (max-width: 720px) {
+  .v-forms { white-space: normal; }
+  .v-form { display: flex; margin: 0 0 2px; }
+  #verbs-back { margin-left: 0; }
+}
+/* ---------- MISHIMA-STEAL-7 (list #7): Piper TTS voice ---------- */
+.v-form { cursor: pointer; }
+.v-form:hover .v-end { color: var(--ok); }
+.v-speak {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-3);
+  color: var(--cream);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.v-speak:active { transform: scale(0.94); }
+
+/* ---------- MISHIMA-STEAL-8 (list #8): verb of the day ---------- */
+#votd-section { max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+#votd-section #votd { background: var(--bg-2); }
+.votd-forms { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 700px) { .votd-forms { grid-template-columns: 1fr 1fr; } }
+
+
+/* ---------- MISHIMA-STEAL-9 (list #9): personal accuracy badge ---------- */
+.v-acc {
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font: 700 0.68rem/1.4 var(--body, inherit);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.v-acc.good { color: var(--ok); border-color: rgba(47, 158, 95, 0.45); }
+.v-acc.mid { color: var(--cream); }
+.v-acc.bad { color: var(--danger); border-color: rgba(224, 89, 42, 0.45); }

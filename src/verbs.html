@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПАДЕЖ — Все глаголы Level 1</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/inter-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/verbs.css">
+</head>
+<body>
+<div id="verbs-frame">
+  <header id="verbs-head">
+    <h1>ВСЕ ГЛАГОЛЫ</h1>
+    <p class="subtitle">Level 1 · прошедшее время · 30 глаголов</p>
+    <a id="verbs-back" href="index.html">◀ НАЗАД К ИГРЕ<span class="gloss">back to game</span></a>
+  </header>
+
+  <section id="verb-rules">
+    <h2>КАК ОБРАЗУЕТСЯ ПРОШЕДШЕЕ ВРЕМЯ<span class="gloss">how the past tense forms</span></h2>
+    <div class="rule-grid">
+      <div class="rule-card">
+        <p class="rule-step">1</p>
+        <p>Убери <b>-ть</b> из инфинитива — получишь основу.<span class="gloss">drop -ть from the infinitive → the stem</span></p>
+        <p class="rule-ex">читать → чита- · смотреть → смотре- · гулять → гуля-</p>
+      </div>
+      <div class="rule-card">
+        <p class="rule-step">2</p>
+        <p>Добавь окончание по роду и числу подлежащего:<span class="gloss">add the ending for gender &amp; number</span></p>
+        <p class="rule-ex">он чита<b>л</b> · она чита<b>ла</b> · оно чита<b>ло</b> · они чита<b>ли</b></p>
+      </div>
+      <div class="rule-card">
+        <p class="rule-step">!</p>
+        <p>В этом уровне основа не меняется — просто убери -ть и добавь окончание.<span class="gloss">in this level the stem never changes — just drop -ть and add the ending</span></p>
+        <p class="rule-ex">читать → чита<b>л</b> · смотреть → смотре<b>л</b> · гулять → гуля<b>л</b> · учить → учи<b>л</b></p>
+      </div>
+    </div>
+    <p class="rule-note">В прошедшем времени нет лиц — форма зависит только от рода и числа подлежащего: <b>я / ты / он / она / оно / мы / вы / они</b>.<span class="gloss">in the past tense there is no person — the form depends only on the subject's gender and number</span></p>
+  </section>
+
+  <!-- MISHIMA-STEAL-8 (list #8): verb of the day -->
+  <section id="votd-section">
+    <div id="votd" hidden></div>
+  </section>
+
+  <section id="verb-table-wrap">
+    <table id="verb-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Глагол<span class="gloss">verb</span></th>
+          <th>Перевод<span class="gloss">meaning</span></th>
+          <th>Прошедшее время<span class="gloss">past forms</span></th>
+          <th>Почему в игре<span class="gloss">why it is here</span></th>
+        </tr>
+      </thead>
+      <tbody id="verb-tbody"></tbody>
+    </table>
+    <p id="verb-count-note" class="gloss"></p>
+  </section>
+
+  <footer id="verbs-foot">
+    <p>30 самых употребительных глаголов уровня A1–A2 — все правильные в прошедшем времени.<span class="gloss">the 30 most common A1–A2 verbs — all regular in the past tense</span></p>
+    <p>Все 30 глаголов правильные. Неправильные (шёл, ела, была) — в следующих уровнях.<span class="gloss">all 30 are regular; irregulars (шёл, ела, была) come in later levels</span></p>
+    <p>Приоритет — глаголы, которые встречаются каждый день: речь, дом, еда, движение, чувства.<span class="gloss">priority is everyday verbs: speech, home, food, movement, feelings</span></p>
+  </footer>
+</div>
+
+<script src="js/levels.js"></script>
+<script src="js/data-embedded.js"></script>
+<script src="js/data-loader.js"></script>
+<script src="js/tts.js"></script>
+<script src="js/hist.js"></script>
+<script src="js/votd.js"></script>
+<script src="js/verbs.js"></script>
+</body>
+</html>
