@@ -27,7 +27,7 @@
     titleEn: "Title card",
     review_status: "NEEDS HUMAN REVIEW",
     beats: [
-      { type: "title", big: "ПАДЕЖ", sub: "Протокол", subEn: "the protocol", rev: 1 },
+      { type: "title", big: "МАША, Я ЛЮБЛЮ ТЕБЯ", sub: "Протокол", subEn: "Masha, I Love You", rev: 1 },
       { sp: "narrator", bg: "terminal", rev: 1,
         ru: "Терминал отца. Папка-портфель. Журнал. Всё на месте.",
         en: "The father's terminal. The folio. The journal. Everything in its place." },
